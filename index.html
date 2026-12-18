@@ -1,299 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ehsan Taghavi – Grafikdesigner. Portfolio für Logo Design, Corporate Identity, Editorial Design und visuelle Kommunikation.">
+  <meta name="description" content="Ehsan Taghavi – Grafikdesigner. Portfolio für Logo Design, Corporate Identity, Editorial Design, Environmental Graphic Design, Werbung und digitale Kunst.">
+  <meta name="theme-color" content="#ffffff">
   <title>Ehsan Taghavi | Grafikdesigner</title>
-
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --ink: #202020;
+      --muted: #707070;
+      --paper: #fff;
+      --soft: #f6f6f3;
+      --line: #e8e8e4;
+      --accent: #a48d70;
+      --content: 1120px;
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body {
+      margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: #fff;
-      color: #171717;
+      color: var(--ink);
+      background: var(--paper);
       line-height: 1.6;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
+    a { color: inherit; }
+    .container { width: min(var(--content), 88%); margin: 0 auto; }
     header {
-      padding: 28px 0;
-      border-bottom: 1px solid #eee;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
     }
-
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
-
     .logo {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: 1.4px;
+      white-space: nowrap;
+      text-decoration: none;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-size: 13px;
+    .nav-links { display: flex; gap: 26px; flex-wrap: wrap; }
+    .nav-links a {
       color: #555;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s;
     }
-
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
     .hero {
-      padding: 110px 0 100px;
+      padding: clamp(76px, 11vw, 132px) 0;
+      background: var(--soft);
     }
-
     .eyebrow {
-      font-size: 12px;
+      color: var(--muted);
+      font-size: 11px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #888;
-      margin-bottom: 25px;
     }
-
     h1 {
-      font-size: clamp(42px, 7vw, 78px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 850px;
-      margin-bottom: 28px;
+      max-width: 900px;
+      margin: 24px 0;
+      font-size: clamp(43px, 8vw, 84px);
+      line-height: 1.04;
+      letter-spacing: -3.8px;
+      font-weight: 600;
     }
-
-    .hero p {
-      max-width: 570px;
+    h1 span { color: #999; }
+    .hero-copy {
+      max-width: 610px;
       color: #666;
-      font-size: 17px;
+      font-size: 18px;
+      line-height: 1.8;
     }
-
-    .section {
-      padding: 75px 0;
-      border-top: 1px solid #eee;
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 23px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background .2s;
     }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 38px;
-      gap: 20px;
+    .button:hover { background: #555; }
+    section { padding: 84px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1.3px;
     }
-
-    h2 {
-      font-size: 34px;
-      letter-spacing: -1px;
+    .about-copy, .intro {
+      max-width: 760px;
+      color: #666;
+      font-size: 16px;
+      line-height: 1.9;
     }
-
-    .section-number {
-      color: #999;
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .skills span {
+      border: 1px solid #ddd;
+      padding: 9px 15px;
+      color: #555;
       font-size: 13px;
     }
-
+    .portfolio { background: var(--soft); }
+    .intro { margin: -10px 0 34px; }
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
-
     .category {
-      min-height: 190px;
-      padding: 28px;
-      background: #f6f6f6;
+      min-height: 215px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background .25s, transform .25s;
+      background: #fff;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      transition: transform .22s, border-color .22s, box-shadow .22s;
     }
-
     .category:hover {
-      background: #ededed;
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      border-color: #cbbba7;
+      box-shadow: 0 12px 28px rgba(0,0,0,.045);
     }
-
-    .category-number {
-      color: #999;
-      font-size: 12px;
+    .category-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #888;
+      font-size: 11px;
       letter-spacing: 2px;
     }
-
+    .category-arrow { color: var(--accent); font-size: 21px; }
     .category h3 {
-      font-size: 24px;
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 29px);
       font-weight: 500;
-      letter-spacing: -0.5px;
+      letter-spacing: -.7px;
+      line-height: 1.25;
     }
-
-    .category p {
-      color: #777;
-      font-size: 13px;
-      margin-top: 7px;
+    .category p { margin: 0; color: #777; font-size: 13px; line-height: 1.7; }
+    .project-section {
+      padding: 70px 0 10px;
+      scroll-margin-top: 20px;
     }
-
-    .project {
-      margin-top: 70px;
-      padding-top: 35px;
-      border-top: 1px solid #eee;
-      scroll-margin-top: 30px;
+    .project-section + .project-section {
+      margin-top: 58px;
+      border-top: 1px solid var(--line);
     }
-
-    .project-label {
-      color: #999;
-      font-size: 12px;
+    .project-kicker {
+      margin-bottom: 10px;
+      color: #93816c;
+      font-size: 11px;
       letter-spacing: 2px;
-      margin-bottom: 15px;
       text-transform: uppercase;
     }
-
-    .project h3 {
-      font-size: 28px;
-      margin-bottom: 22px;
+    .project-section h3 {
+      margin: 0 0 18px;
+      font-size: clamp(25px, 3vw, 32px);
+      font-weight: 500;
+      letter-spacing: -.8px;
     }
-
-    .project-image {
-      width: 100%;
-      background: #f5f5f5;
+    .project-description {
+      max-width: 760px;
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .project-visual {
+      min-height: 190px;
+      margin: 24px 0 18px;
       padding: 35px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 300px;
+      text-align: center;
+      background: #f2f1ed;
+      border: 1px solid #e9e7e1;
     }
-
-    .project-image img {
+    .visual-inner { max-width: 540px; }
+    .visual-mark {
       display: block;
-      width: 100%;
-      max-width: 620px;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .project-description {
-      max-width: 750px;
-      margin-top: 25px;
-      color: #666;
-      font-size: 15px;
-    }
-
-    .project-meta {
-      margin-top: 18px;
-      color: #999;
+      margin-bottom: 10px;
+      color: #8d7a63;
       font-size: 12px;
+      letter-spacing: 3px;
+    }
+    .visual-title {
+      display: block;
+      color: #35332f;
+      font-size: clamp(23px, 4vw, 36px);
       letter-spacing: 1px;
+      font-weight: 600;
     }
-
-    .about-text {
-      max-width: 720px;
-      color: #666;
-      font-size: 16px;
+    .visual-note { display: block; margin-top: 9px; color: #888; font-size: 12px; }
+    .project-meta { margin-top: 14px; color: #999; font-size: 12px; letter-spacing: .5px; }
+    .contact { text-align: center; }
+    .contact-copy {
+      max-width: 560px;
+      margin: 0 auto;
+      color: #777;
+      line-height: 1.8;
     }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 25px;
-    }
-
-    .skill {
-      border: 1px solid #ddd;
-      padding: 9px 15px;
-      font-size: 13px;
-      color: #555;
-    }
-
-    .contact-box {
-      background: #f6f6f6;
-      padding: 45px;
-    }
-
-    .contact-box p {
-      color: #666;
-      margin: 15px 0 22px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      border-bottom: 1px solid #222;
-      padding-bottom: 5px;
-      font-size: 15px;
-    }
-
     footer {
-      padding: 30px 0;
-      border-top: 1px solid #eee;
-      color: #999;
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+      color: #888;
       font-size: 12px;
     }
-
-    @media (max-width: 650px) {
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        gap: 18px;
-        flex-wrap: wrap;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-
-      .category-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .category {
-        min-height: 155px;
-      }
-
-      .section {
-        padding: 55px 0;
-      }
-
-      .project-image {
-        padding: 18px;
-        min-height: 200px;
-      }
-
-      .contact-box {
-        padding: 28px;
-      }
+    @media (max-width: 680px) {
+      header { padding: 20px 0; }
+      .nav { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .nav-links { gap: 18px; }
+      .hero { padding: 76px 0; }
+      h1 { letter-spacing: -2.4px; }
+      section { padding: 62px 0; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category { min-height: 180px; }
+      .project-section { padding-top: 54px; }
+      .project-visual { min-height: 160px; padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body>
-
   <header>
     <div class="container nav">
-      <a href="#" class="logo">Ehsan Taghavi</a>
-
-      <nav class="nav-links">
+      <a class="logo" href="#top">EHSAN TAGHAVI.</a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="#portfolio">Portfolio</a>
         <a href="#about">Über mich</a>
         <a href="#contact">Kontakt</a>
@@ -301,201 +248,176 @@
     </div>
   </header>
 
-  <main>
-
-    <section class="container hero">
-      <div class="eyebrow">Grafikdesigner · Visual Communication</div>
-
-      <h1>Design mit Idee.<br>Kommunikation mit Wirkung.</h1>
-
-      <p>
-        Ich bin Grafikdesigner mit langjähriger Berufserfahrung.
-        Meine Arbeit verbindet Kreativität, klare Gestaltung
-        und visuelle Kommunikation.
-      </p>
-    </section>
-
-    <section class="section" id="portfolio">
+  <main id="top">
+    <section class="hero">
       <div class="container">
-
-        <div class="section-heading">
-          <h2>Portfolio</h2>
-          <span class="section-number">01 / Ausgewählte Arbeiten</span>
-        </div>
-
-        <div class="category-grid">
-
-          <a class="category" href="#aria-project">
-            <span class="category-number">01 / BRANDING</span>
-            <div>
-              <h3>Logo & Branding</h3>
-              <p>Logoentwicklung und Markenidentität</p>
-            </div>
-          </a>
-
-          <a class="category" href="#corporate">
-            <span class="category-number">02 / CORPORATE</span>
-            <div>
-              <h3>Corporate Identity</h3>
-              <p>Geschäftsausstattung und Visitenkarten</p>
-            </div>
-          </a>
-
-          <a class="category" href="#editorial">
-            <span class="category-number">03 / EDITORIAL</span>
-            <div>
-              <h3>Editorial Design</h3>
-              <p>Publikationen und Magazincover</p>
-            </div>
-          </a>
-
-          <a class="category" href="#environmental">
-            <span class="category-number">04 / ENVIRONMENT</span>
-            <div>
-              <h3>Environmental Graphic Design</h3>
-              <p>Leitsysteme und Gestaltung im öffentlichen Raum</p>
-            </div>
-          </a>
-
-          <a class="category" href="#advertising">
-            <span class="category-number">05 / ADVERTISING</span>
-            <div>
-              <h3>Advertising Design</h3>
-              <p>Poster, Werbung und kommerzielle Banner</p>
-            </div>
-          </a>
-
-          <a class="category" href="#digital-art">
-            <span class="category-number">06 / DIGITAL ART</span>
-            <div>
-              <h3>AI Art & Creative Visuals</h3>
-              <p>Kreative digitale Kunst und visuelle Experimente</p>
-            </div>
-          </a>
-
-        </div>
-
-        <article class="project" id="aria-project">
-          <div class="project-label">01 / Logo & Branding</div>
-
-          <h3>Aria Print Home – Logo Design</h3>
-
-          <div class="project-image">
-            <img
-              src="images/logos/aria-print-home.jpg"
-              alt="Aria Print Home Logo"
-            >
-          </div>
-
-          <p class="project-description">
-            Ein individuelles Logo, entwickelt aus den stilisierten
-            Buchstaben des persischen Wortes „آریا“ (Aria).
-            Durch die dynamische Verschmelzung und Drehung der
-            Buchstabenformen entstand ein abstraktes,
-            kreisförmiges Symbol.
-          </p>
-
-          <div class="project-meta">
-            Konzept · Logoentwicklung · Visuelle Identität
-          </div>
-        </article>
-
-        <div class="project" id="corporate">
-          <div class="project-label">02 / Corporate Identity</div>
-          <h3>Corporate Identity</h3>
-          <p class="project-description">
-            Geschäftsausstattung, Visitenkarten und visuelle
-            Gestaltung von Markenauftritten.
-          </p>
-        </div>
-
-        <div class="project" id="editorial">
-          <div class="project-label">03 / Editorial Design</div>
-          <h3>Editorial Design</h3>
-          <p class="project-description">
-            Gestaltung von Publikationen, Layouts und Magazincovern.
-          </p>
-        </div>
-
-        <div class="project" id="environmental">
-          <div class="project-label">04 / Environmental Graphic Design</div>
-          <h3>Environmental Graphic Design</h3>
-          <p class="project-description">
-            Visuelle Gestaltung für öffentliche Räume,
-            Orientierung und Leitsysteme.
-          </p>
-        </div>
-
-        <div class="project" id="advertising">
-          <div class="project-label">05 / Advertising Design</div>
-          <h3>Advertising Design</h3>
-          <p class="project-description">
-            Plakate, Werbegrafiken und kommerzielle Bannerdesigns.
-          </p>
-        </div>
-
-        <div class="project" id="digital-art">
-          <div class="project-label">06 / Digital Art</div>
-          <h3>AI Art & Creative Visuals</h3>
-          <p class="project-description">
-            Künstlerische digitale Arbeiten und kreative
-            visuelle Experimente.
-          </p>
-        </div>
-
+        <div class="eyebrow">Grafikdesign · Visuelle Kommunikation</div>
+        <h1>Design mit<br><span>Ideen und Charakter.</span></h1>
+        <p class="hero-copy">
+          Hallo, ich bin Ehsan Taghavi. Grafikdesigner mit langjähriger
+          Berufserfahrung und Leidenschaft für kreative Gestaltung,
+          visuelle Konzepte und klare Kommunikation.
+        </p>
+        <a class="button" href="#portfolio">Meine Arbeiten entdecken ↗</a>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section id="about">
       <div class="container">
         <div class="section-heading">
-          <h2>Über mich</h2>
-          <span class="section-number">02 / Profil</span>
+          <div class="eyebrow">01 / Über mich</div>
+          <h2>Kreativität trifft auf Erfahrung.</h2>
         </div>
+        <p class="about-copy">
+          Mein Name ist Ehsan Taghavi. Ich bin Grafikdesigner mit 20 Jahren
+          Berufserfahrung. Ich interessiere mich besonders für kreatives
+          Design, visuelle Kommunikation und die Entwicklung individueller
+          Gestaltungskonzepte.
+        </p>
+        <div class="skills">
+          <span>CorelDRAW</span>
+          <span>Adobe Photoshop</span>
+          <span>Adobe Illustrator</span>
+          <span>Logo Design</span>
+          <span>Corporate Design</span>
+          <span>Print Design</span>
+          <span>Visuelle Kommunikation</span>
+        </div>
+      </div>
+    </section>
 
-        <p class="about-text">
-          Mein Name ist Ehsan Taghavi. Ich bin Grafikdesigner
-          mit 20 Jahren Berufserfahrung. Ich interessiere mich
-          besonders für kreatives Design, visuelle Kommunikation
-          und die Entwicklung individueller Gestaltungskonzepte.
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">02 / Portfolio</div>
+          <h2>Ausgewählte Projekte.</h2>
+        </div>
+        <p class="intro">
+          Ein Einblick in meine Arbeit – von Markenidentität und Printdesign
+          bis zu Gestaltung im öffentlichen Raum und künstlerischer digitaler Kunst.
         </p>
 
-        <div class="skills">
-          <span class="skill">CorelDRAW</span>
-          <span class="skill">Adobe Photoshop</span>
-          <span class="skill">Adobe Illustrator</span>
-          <span class="skill">Logo Design</span>
-          <span class="skill">Print Design</span>
-          <span class="skill">Visual Communication</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <div class="eyebrow">03 / Kontakt</div>
-          <h2>Lassen Sie uns zusammenarbeiten.</h2>
-
-          <p>
-            Ich freue mich über neue Projekte und berufliche Kontakte.
-          </p>
-
-          <a class="contact-link"
-             href="mailto:ehsantaghavi62@yahoo.com">
-            ehsantaghavi62@yahoo.com
+        <div class="category-grid">
+          <a class="category" href="#branding">
+            <div class="category-top"><span>01 / BRANDING</span><span class="category-arrow">↗</span></div>
+            <div><h3>Logo &amp; Branding</h3><p>Logodesign, Markenauftritt und visuelle Identität.</p></div>
+          </a>
+          <a class="category" href="#corporate">
+            <div class="category-top"><span>02 / CORPORATE DESIGN</span><span class="category-arrow">↗</span></div>
+            <div><h3>Corporate Identity</h3><p>Geschäftsausstattung, Visitenkarten, Briefpapier und Unternehmensmedien.</p></div>
+          </a>
+          <a class="category" href="#editorial">
+            <div class="category-top"><span>03 / EDITORIAL</span><span class="category-arrow">↗</span></div>
+            <div><h3>Editorial Design</h3><p>Magazincover, Layouts, Broschüren und Publikationen.</p></div>
+          </a>
+          <a class="category" href="#environmental">
+            <div class="category-top"><span>04 / ENVIRONMENTAL DESIGN</span><span class="category-arrow">↗</span></div>
+            <div><h3>Environmental Graphic Design</h3><p>Stadtelemente, Orientierungssysteme und Gestaltung im öffentlichen Raum.</p></div>
+          </a>
+          <a class="category" href="#advertising">
+            <div class="category-top"><span>05 / ADVERTISING</span><span class="category-arrow">↗</span></div>
+            <div><h3>Advertising Design</h3><p>Werbeplakate, Banner und kommerzielle Kampagnengestaltung.</p></div>
+          </a>
+          <a class="category" href="#digital-art">
+            <div class="category-top"><span>06 / DIGITAL ART</span><span class="category-arrow">↗</span></div>
+            <div><h3>AI Art &amp; Creative Visuals</h3><p>Künstlerische, surreale und experimentelle Bildwelten mit künstlicher Intelligenz.</p></div>
           </a>
         </div>
+
+        <article class="project-section" id="branding">
+          <div class="project-kicker">01 / Logo &amp; Branding</div>
+          <h3>Aria Print Home – Logo Design</h3>
+          <div class="project-visual">
+            <div class="visual-inner">
+              <span class="visual-mark">LOGO DESIGN · BRAND IDENTITY</span>
+              <span class="visual-title">ARIA PRINT HOME</span>
+              <span class="visual-note">Projektansicht – Original-Logo wird ergänzt</span>
+            </div>
+          </div>
+          <p class="project-description">
+            Ein individuelles Logo, das ich von Grund auf entwickelt habe.
+            Die Buchstabenformen des Namens „Aria“ wurden stilisiert,
+            dynamisch miteinander verbunden und zu einer kreisförmigen
+            Komposition gestaltet.
+          </p>
+          <div class="project-meta">Konzept · Logoentwicklung · Visuelle Identität</div>
+        </article>
+
+        <article class="project-section" id="corporate">
+          <div class="project-kicker">02 / Corporate Identity</div>
+          <h3>Geschäftsausstattung &amp; Visitenkarten</h3>
+          <p class="project-description">
+            Gestaltung von Visitenkarten, Briefpapier, Umschlägen und
+            weiteren Elementen der Geschäftsausstattung. Die Arbeiten
+            werden hier jeweils als eigene Projekte präsentiert.
+          </p>
+          <div class="project-meta">Corporate Design · Geschäftsausstattung · Print</div>
+        </article>
+
+        <article class="project-section" id="editorial">
+          <div class="project-kicker">03 / Editorial Design</div>
+          <h3>Magazincover &amp; Publikationen</h3>
+          <p class="project-description">
+            Gestaltung von Magazincovern, redaktionellen Layouts,
+            Broschüren und weiteren Publikationen.
+          </p>
+          <div class="project-meta">Editorial Design · Layout · Typografie</div>
+        </article>
+
+        <article class="project-section" id="environmental">
+          <div class="project-kicker">04 / Environmental Graphic Design</div>
+          <h3>Grafik im öffentlichen Raum</h3>
+          <p class="project-description">
+            Gestaltung von Stadtelementen, visuellen Orientierungshilfen
+            und grafischen Anwendungen im öffentlichen Raum.
+          </p>
+          <div class="project-meta">Environmental Design · Orientierung · Visuelle Gestaltung</div>
+        </article>
+
+        <article class="project-section" id="advertising">
+          <div class="project-kicker">05 / Advertising Design</div>
+          <h3>Werbeplakate &amp; Banner</h3>
+          <p class="project-description">
+            Gestaltung von Werbeplakaten, kommerziellen Bannern und
+            visuellen Kampagnen für unterschiedliche Anwendungen.
+          </p>
+          <div class="project-meta">Werbung · Plakatdesign · Bannerdesign</div>
+        </article>
+
+        <article class="project-section" id="digital-art">
+          <div class="project-kicker">06 / AI Art &amp; Creative Visuals</div>
+          <h3>Künstlerische digitale Bildwelten</h3>
+          <p class="project-description">
+            Eine eigenständige Sammlung künstlerischer und kreativer
+            KI-generierter Bilder, surrealer Motive und visueller Experimente.
+            Dieser Bereich ist bewusst von kommerziellen Grafikdesign-Projekten getrennt.
+          </p>
+          <div class="project-meta">AI Art · Digitale Kunst · Visuelle Experimente</div>
+        </article>
+
+        <p class="intro" style="margin-top:42px;margin-bottom:0">
+          Weitere ausgewählte Arbeiten werden nach und nach ergänzt.
+        </p>
       </div>
     </section>
 
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">03 / Kontakt</div>
+          <h2>Lassen Sie uns zusammenarbeiten.</h2>
+        </div>
+        <p class="contact-copy">
+          Sie haben eine Projektidee oder möchten mit mir zusammenarbeiten?
+          Ich freue mich über Ihre Nachricht.
+        </p>
+        <a class="button" href="mailto:ehsantaghavi62@yahoo.com">Kontakt aufnehmen ↗</a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 Ehsan Taghavi · Grafikdesigner
-    </div>
+    <div class="container">© 2026 Ehsan Taghavi · Grafikdesigner</div>
   </footer>
-
 </body>
 </html>
