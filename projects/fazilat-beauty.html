@@ -24,17 +24,8 @@
     .applications{margin:0 0 84px;padding-top:62px;border-top:1px solid var(--line)}
     .applications h2{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.05em;margin:0}
     .applications-intro{max-width:680px;color:#666;font-size:14px;line-height:1.85;margin:18px 0 30px}
-    .application-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .application-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .application-card{min-width:0;background:#fff;border:1px solid var(--line)}
-    .salon-scene,.stationery-scene,.packaging-scene{height:260px;position:relative;overflow:hidden;background:#eee9e8}
-    .salon-scene{background:linear-gradient(145deg,#eee7e5,#d8cdca)}
-    .salon-wall{position:absolute;inset:0 0 58px;background:linear-gradient(90deg,#e8dfdc 0 18%,#f4eeeb 18% 82%,#ded2ce 82%)}
-    .salon-sign{position:absolute;top:38px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(78%,280px);height:104px;background:#fff;border:5px solid #e8dadd;box-shadow:0 9px 22px #59434a30;display:grid;place-items:center;padding:10px;overflow:hidden}
-    .salon-sign img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
-    .salon-caption{position:absolute;top:166px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.25em;color:#79656b}
-    .salon-window{position:absolute;bottom:0;left:12%;right:12%;height:58px;background:linear-gradient(90deg,#51484a,#988b89 48%,#51484a);display:flex;justify-content:space-around;align-items:center}
-    .salon-window i{height:42px;width:25%;background:linear-gradient(120deg,#c8b9b4,#e7deda 50%,#a89996);border:2px solid #eee7e3}
-    .salon-base{position:absolute;bottom:0;height:8px;left:0;right:0;background:#443b3c}
     .stationery-scene{background:#e8e4e1;display:grid;place-items:center}
     .business-card{position:absolute;width:68%;height:116px;left:7%;top:48px;background:#fff;box-shadow:0 12px 24px #30252a24;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
     .business-card img{height:72px;width:100%;object-fit:contain}
@@ -86,26 +77,18 @@
       <p class="applications-intro">Ausgehend vom entwickelten Logo zeigen diese Anwendungskonzepte, wie sich die visuelle Identität auf unterschiedliche Kontaktpunkte des Damensalons übertragen lässt.</p>
       <div class="application-grid">
         <article class="application-card">
-          <div class="salon-scene">
-            <div class="salon-wall"><div class="salon-sign"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einem Salonschild"></div><span class="salon-caption">BEAUTY · HAIR · CARE</span></div>
-            <div class="salon-window"><i></i><i></i><i></i></div>
-            <div class="salon-base"></div>
-          </div>
-          <div class="application-copy"><strong>01 / Außenwerbung</strong><span>Fassadenschild und Eingangssituation</span></div>
-        </article>
-        <article class="application-card">
           <div class="stationery-scene">
             <div class="business-card"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Visitenkarte"><span>FAZILAT BEAUTY</span><small>BEAUTY STUDIO</small></div>
             <div class="appointment-card"><b>APPOINTMENT</b><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Terminkarte"><span>Termin · Beratung · Pflege</span></div>
           </div>
-          <div class="application-copy"><strong>02 / Geschäftsausstattung</strong><span>Visitenkarte und Terminkarte</span></div>
+          <div class="application-copy"><strong>01 / Geschäftsausstattung</strong><span>Visitenkarte und Terminkarte</span></div>
         </article>
         <article class="application-card">
           <div class="packaging-scene">
             <div class="product-box"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Kosmetikverpackung"><span>BEAUTY CARE</span></div>
             <div class="shopping-bag"><div><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Einkaufstasche"></div><span>FAZILAT BEAUTY</span></div>
           </div>
-          <div class="application-copy"><strong>03 / Verpackung &amp; Einkaufstasche</strong><span>Markenauftritt auf Salonprodukten</span></div>
+          <div class="application-copy"><strong>02 / Verpackung &amp; Einkaufstasche</strong><span>Markenauftritt auf Salonprodukten</span></div>
         </article>
       </div>
       <p class="application-disclaimer">Hinweis: Die dargestellten Szenen sind digitale Anwendungskonzepte zur Präsentation des Designs und keine Dokumentation bereits produzierter Werbemittel.</p>
