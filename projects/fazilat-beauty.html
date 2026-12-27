@@ -20,7 +20,46 @@
     .details{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;margin:82px 0}.details h2{font-size:28px;font-weight:500;letter-spacing:-.045em;margin:0 0 18px}.details p{font-size:14px;line-height:1.9;color:#555;margin:0}
     .facts{border-top:1px solid var(--line)}.fact{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}.fact span:first-child{color:#888}.fact span:last-child{text-align:right}
     .comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.compare{background:#fff;border:1px solid var(--line);padding:24px;text-align:center}.compare strong{display:block;font-size:27px;color:#d90b86;margin-bottom:8px}.compare small{color:#777;font-size:11px}
-    .next{border-top:1px solid var(--line);padding:24px 0 70px;display:flex;justify-content:space-between;font-size:12px;color:#666}
+
+    .applications{margin:0 0 84px;padding-top:62px;border-top:1px solid var(--line)}
+    .applications h2{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.05em;margin:0}
+    .applications-intro{max-width:680px;color:#666;font-size:14px;line-height:1.85;margin:18px 0 30px}
+    .application-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .application-card{min-width:0;background:#fff;border:1px solid var(--line)}
+    .salon-scene,.stationery-scene,.packaging-scene{height:260px;position:relative;overflow:hidden;background:#eee9e8}
+    .salon-scene{background:linear-gradient(145deg,#eee7e5,#d8cdca)}
+    .salon-wall{position:absolute;inset:0 0 58px;background:linear-gradient(90deg,#e8dfdc 0 18%,#f4eeeb 18% 82%,#ded2ce 82%)}
+    .salon-sign{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:72%;height:112px;background:#fff;border:5px solid #e8dadd;box-shadow:0 9px 22px #59434a30;display:grid;place-items:center;padding:8px}
+    .salon-sign img{width:100%;height:100%;object-fit:contain}
+    .salon-caption{position:absolute;top:166px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.25em;color:#79656b}
+    .salon-window{position:absolute;bottom:0;left:12%;right:12%;height:58px;background:linear-gradient(90deg,#51484a,#988b89 48%,#51484a);display:flex;justify-content:space-around;align-items:center}
+    .salon-window i{height:42px;width:25%;background:linear-gradient(120deg,#c8b9b4,#e7deda 50%,#a89996);border:2px solid #eee7e3}
+    .salon-base{position:absolute;bottom:0;height:8px;left:0;right:0;background:#443b3c}
+    .stationery-scene{background:#e8e4e1;display:grid;place-items:center}
+    .business-card{position:absolute;width:68%;height:116px;left:7%;top:48px;background:#fff;box-shadow:0 12px 24px #30252a24;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+    .business-card img{height:72px;width:100%;object-fit:contain}
+    .business-card span{font-size:7px;letter-spacing:.2em;color:#7a5969}
+    .business-card small{font-size:6px;letter-spacing:.16em;color:#999;margin-top:3px}
+    .appointment-card{position:absolute;width:52%;height:148px;right:6%;top:80px;background:#d78ab0;box-shadow:0 12px 24px #30252a24;transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+    .appointment-card b{font-size:8px;letter-spacing:.2em;color:#fff}
+    .appointment-card img{width:90%;height:84px;object-fit:contain;mix-blend-mode:multiply}
+    .appointment-card span{font-size:7px;color:#fff}
+    .packaging-scene{background:#eee9e5}
+    .product-box{position:absolute;left:10%;bottom:28px;width:37%;height:170px;background:linear-gradient(90deg,#fff,#f8f2f2 75%,#e7dadd);box-shadow:8px 10px 18px #3a2b3028;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+    .product-box img{width:100%;height:112px;object-fit:contain}
+    .product-box span{font-size:7px;letter-spacing:.15em;color:#9b6680}
+    .shopping-bag{position:absolute;right:10%;bottom:24px;width:40%;height:164px;background:#fff;box-shadow:8px 10px 18px #3a2b3028;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+    .shopping-bag:before{content:"";position:absolute;top:-16px;width:35%;height:25px;border:4px solid #c9aeb9;border-bottom:0;border-radius:18px 18px 0 0}
+    .shopping-bag div{width:100%;height:112px;display:grid;place-items:center}
+    .shopping-bag img{width:100%;height:100%;object-fit:contain}
+    .shopping-bag span{font-size:7px;letter-spacing:.15em;color:#91647b}
+    .application-copy{padding:16px;display:flex;flex-direction:column;gap:6px}
+    .application-copy strong{font-size:12px;font-weight:600}
+    .application-copy span{font-size:11px;color:#777}
+    .application-disclaimer{font-size:10px;line-height:1.7;color:#888;margin:18px 0 0}
+    @media(max-width:800px){.application-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.application-grid{grid-template-columns:1fr}.salon-scene,.stationery-scene,.packaging-scene{height:280px}}
+\n    .next{border-top:1px solid var(--line);padding:24px 0 70px;display:flex;justify-content:space-between;font-size:12px;color:#666}
     footer{padding:26px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted)}
     @media(max-width:650px){.wrap{width:calc(100% - 36px)}header{height:70px}nav{gap:14px;font-size:11px}.visual{min-height:270px;margin-top:38px}.details{grid-template-columns:1fr;gap:36px;margin:58px 0}.next,footer{flex-direction:column}.comparison{grid-template-columns:1fr}}
   </style>
@@ -40,7 +79,38 @@
       </div>
       <div><p class="eyebrow">Projektinformationen</p><div class="facts"><div class="fact"><span>Projekt</span><span>Fazilat Beauty</span></div><div class="fact"><span>Branche</span><span>Damensalon / Beauty</span></div><div class="fact"><span>Leistung</span><span>Logo · Custom Typography · Monogramm</span></div><div class="fact"><span>Designer</span><span>Ehsan Taghavi</span></div></div></div>
     </section>
-    <div class="next"><a href="logo-branding.html">← Weitere Branding-Projekte</a><a href="../index.html">Zur Startseite ↗</a></div>
+
+    <section class="applications" aria-labelledby="applications-title">
+      <p class="eyebrow">Visuelle Anwendungskonzepte</p>
+      <h2 id="applications-title">Die Marke im realen Einsatz</h2>
+      <p class="applications-intro">Ausgehend vom entwickelten Logo zeigen diese Anwendungskonzepte, wie sich die visuelle Identität auf unterschiedliche Kontaktpunkte des Damensalons übertragen lässt.</p>
+      <div class="application-grid">
+        <article class="application-card">
+          <div class="salon-scene">
+            <div class="salon-wall"><div class="salon-sign"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einem Salonschild"></div><span class="salon-caption">BEAUTY · HAIR · CARE</span></div>
+            <div class="salon-window"><i></i><i></i><i></i></div>
+            <div class="salon-base"></div>
+          </div>
+          <div class="application-copy"><strong>01 / Außenwerbung</strong><span>Fassadenschild und Eingangssituation</span></div>
+        </article>
+        <article class="application-card">
+          <div class="stationery-scene">
+            <div class="business-card"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Visitenkarte"><span>FAZILAT BEAUTY</span><small>BEAUTY STUDIO</small></div>
+            <div class="appointment-card"><b>APPOINTMENT</b><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Terminkarte"><span>Termin · Beratung · Pflege</span></div>
+          </div>
+          <div class="application-copy"><strong>02 / Geschäftsausstattung</strong><span>Visitenkarte und Terminkarte</span></div>
+        </article>
+        <article class="application-card">
+          <div class="packaging-scene">
+            <div class="product-box"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Kosmetikverpackung"><span>BEAUTY CARE</span></div>
+            <div class="shopping-bag"><div><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Einkaufstasche"></div><span>FAZILAT BEAUTY</span></div>
+          </div>
+          <div class="application-copy"><strong>03 / Verpackung &amp; Einkaufstasche</strong><span>Markenauftritt auf Salonprodukten</span></div>
+        </article>
+      </div>
+      <p class="application-disclaimer">Hinweis: Die dargestellten Szenen sind digitale Anwendungskonzepte zur Präsentation des Designs und keine Dokumentation bereits produzierter Werbemittel.</p>
+    </section>
+\n    <div class="next"><a href="logo-branding.html">← Weitere Branding-Projekte</a><a href="../index.html">Zur Startseite ↗</a></div>
   </main>
   <footer><span>© 2026 Ehsan Taghavi</span><span>Grafikdesigner · Portfolio</span><a href="../index.html#kontakt">Kontakt ↗</a></footer>
 </div></body></html>
