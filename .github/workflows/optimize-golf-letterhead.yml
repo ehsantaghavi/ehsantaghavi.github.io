@@ -77,20 +77,22 @@ jobs:
           gallery = Path("projects/corporate-identity.html")
           s = gallery.read_text(encoding="utf-8")
           marker = 'href="lorestan-golf-letterhead.html"'
-          if marker not in s:
+          if marker in s:
+              s = s.replace("../lorestan-golf-letterhead.webp", "../lorestan-golf-letterhead-final.webp")
+          else:
               card = '''
               <a class="identity-card" href="lorestan-golf-letterhead.html">
-                <div class="identity-image"><img src="../lorestan-golf-letterhead.webp" alt="Briefbogen der Lorestan Golf Association"></div>
+                <div class="identity-image"><img src="../lorestan-golf-letterhead-final.webp" alt="Briefbogen der Lorestan Golf Association"></div>
                 <div class="identity-info"><div><h3>Lorestan Golf Association</h3><p>Briefbogengestaltung · Sportliche visuelle Identität</p></div><span>↗</span></div>
               </a>
           '''
               s = s.replace('  </main>', card + '  </main>')
-              gallery.write_text(s, encoding="utf-8")
+          gallery.write_text(s, encoding='utf-8')
           PY
       - name: Commit optimized image and project page
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lorestan-golf-letterhead.webp projects/lorestan-golf-letterhead.html projects/corporate-identity.html
-          git commit -m "Add optimized Lorestan Golf WebP project"
+          git add lorestan-golf-letterhead-final.webp projects/lorestan-golf-letterhead.html projects/corporate-identity.html
+          git commit -m "Add final optimized Lorestan Golf WebP"
           git push
