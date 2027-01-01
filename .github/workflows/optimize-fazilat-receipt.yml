@@ -1,0 +1,59 @@
+name: Optimize Fazilat receipt
+
+on:
+  push:
+    paths:
+      - 'fazilat-receipt.jpg'
+      - '.github/workflows/optimize-fazilat-receipt.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert receipt to optimized WebP and add it to the Fazilat project
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+
+          source = Path("fazilat-receipt.jpg")
+          output = Path("fazilat-receipt.webp")
+          image = Image.open(source).convert("RGB")
+          image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+          image.save(output, "WEBP", quality=82, method=6)
+          print(f"Optimized receipt: {source.stat().st_size} -> {output.stat().st_size} bytes")
+
+          page = Path("projects/fazilat-beauty.html")
+          html = page.read_text(encoding="utf-8")
+          marker = '      <div class="application-grid">\n'
+          card = """      <div class="application-grid">
+                <article class="application-card">
+                  <div class="receipt-scene"><img src="../fazilat-receipt.webp" alt="Quittungsbeleg des Salons Fazilat Beauty mit dem entwickelten Logo"></div>
+                  <div class="application-copy"><strong>01 / Kundenbeleg</strong><span>Praktische Anwendung des Logos auf einem Quittungsformular</span></div>
+                </article>
+          """
+          if "fazilat-receipt.webp" not in html:
+              if marker not in html:
+                  raise SystemExit("Application grid marker not found; page left unchanged.")
+              html = html.replace(marker, card, 1)
+              html = html.replace(
+                  '.application-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}',
+                  '.application-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}\n    .receipt-scene{height:260px;background:#fff;display:grid;place-items:center;padding:16px;overflow:hidden}\n    .receipt-scene img{width:100%;height:100%;object-fit:contain}'
+              )
+              html = html.replace('01 / Geschäftsausstattung', '02 / Geschäftsausstattung')
+              html = html.replace('02 / Verpackung &amp; Einkaufstasche', '03 / Verpackung &amp; Einkaufstasche')
+              page.write_text(html, encoding="utf-8")
+          PY
+      - name: Commit optimized image and project update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fazilat-receipt.webp projects/fazilat-beauty.html
+          git diff --cached --quiet || git commit -m "Add optimized Fazilat receipt to logo applications"
+          git push
