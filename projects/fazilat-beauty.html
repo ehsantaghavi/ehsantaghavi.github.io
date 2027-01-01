@@ -25,6 +25,8 @@
     .applications h2{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.05em;margin:0}
     .applications-intro{max-width:680px;color:#666;font-size:14px;line-height:1.85;margin:18px 0 30px}
     .application-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .receipt-scene{height:260px;background:#fff;display:grid;place-items:center;padding:16px;overflow:hidden}
+    .receipt-scene img{width:100%;height:100%;object-fit:contain}
     .application-card{min-width:0;background:#fff;border:1px solid var(--line)}
     .stationery-scene,.packaging-scene{height:260px;position:relative;overflow:hidden}
     .stationery-scene{background:#e8e4e1;display:grid;place-items:center}
@@ -77,19 +79,23 @@
       <h2 id="applications-title">Die Marke im realen Einsatz</h2>
       <p class="applications-intro">Ausgehend vom entwickelten Logo zeigen diese Anwendungskonzepte, wie sich die visuelle Identität auf unterschiedliche Kontaktpunkte des Damensalons übertragen lässt.</p>
       <div class="application-grid">
+      <article class="application-card">
+        <div class="receipt-scene"><img src="../fazilat-receipt.webp" alt="Quittungsbeleg des Salons Fazilat Beauty mit dem entwickelten Logo"></div>
+        <div class="application-copy"><strong>01 / Kundenbeleg</strong><span>Praktische Anwendung des Logos auf einem Quittungsformular</span></div>
+      </article>
         <article class="application-card">
           <div class="stationery-scene">
             <div class="business-card"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Visitenkarte"><span>FAZILAT BEAUTY</span><small>BEAUTY STUDIO</small></div>
             <div class="appointment-card"><b>APPOINTMENT</b><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Terminkarte"><span>Termin · Beratung · Pflege</span></div>
           </div>
-          <div class="application-copy"><strong>01 / Geschäftsausstattung</strong><span>Visitenkarte und Terminkarte</span></div>
+          <div class="application-copy"><strong>02 / Geschäftsausstattung</strong><span>Visitenkarte und Terminkarte</span></div>
         </article>
         <article class="application-card">
           <div class="packaging-scene">
             <div class="product-box"><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Kosmetikverpackung"><span>BEAUTY CARE</span></div>
             <div class="shopping-bag"><div><img src="../fazilat-beauty.jpg" alt="Fazilat-Logo auf einer Einkaufstasche"></div><span>FAZILAT BEAUTY</span></div>
           </div>
-          <div class="application-copy"><strong>02 / Verpackung &amp; Einkaufstasche</strong><span>Markenauftritt auf Salonprodukten</span></div>
+          <div class="application-copy"><strong>03 / Verpackung &amp; Einkaufstasche</strong><span>Markenauftritt auf Salonprodukten</span></div>
         </article>
       </div>
       <p class="application-disclaimer">Hinweis: Die dargestellten Szenen sind digitale Anwendungskonzepte zur Präsentation des Designs und keine Dokumentation bereits produzierter Werbemittel.</p>
